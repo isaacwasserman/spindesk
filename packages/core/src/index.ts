@@ -168,7 +168,7 @@ export function createSpindesk<M extends TicketMetadata = TicketMetadata>(
 	const service = spindeskConstructor<SpindeskEndpoints<M>>(options);
 	return {
 		...service,
-		createHandler: (handlerOptions: HandlerOptions) =>
+		createHandler: (handlerOptions: HandlerOptions = {}) =>
 			service.createHandler(withAuthDocs(handlerOptions)),
 	};
 }

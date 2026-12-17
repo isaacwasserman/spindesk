@@ -139,14 +139,14 @@ export async function createApp(opts: CreateAppOptions = {}): Promise<App> {
 			metadataSchema,
 			onActivity,
 		},
+		baseUrl: `${baseURL}${mount}`,
 		// Attachments are uploaded and downloaded through presigned URLs. The
 		// built-in DB-backed adapter can't sign them itself, so futonic signs
 		// against a transfer route it mounts — and refuses to construct the service
-		// without a key and the URL that route is reachable at.
-		storage: { signingKey: storageSigningKey, baseUrl: `${baseURL}${mount}` },
+		// without a key.
+		storage: { signingKey: storageSigningKey },
 	});
 	const handler = service.createHandler({
-		basePath: mount,
 		openApi: {
 			info: {
 				title: "Spindesk Service Desk",

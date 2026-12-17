@@ -120,7 +120,7 @@ The result includes `spindeskStorageObjects`, the built-in store's table; drop t
 
 Attachment bytes live in futonic's blob storage — a [files-sdk](https://files-sdk.dev) `Files` instance scoped to Spindesk's own key namespace — not in the `spindesk_attachments` table, which holds only metadata. Bytes never transit the app server: clients upload and download through **presigned URLs**.
 
-By default the bytes go to futonic's database-backed adapter, which keeps them in a `spindesk_storage_objects` table it creates on first use. That adapter can't sign its own URLs, so futonic signs against a transfer route it mounts at `/_storage` under your base path — which means you must supply a `signingKey` and the `baseUrl` the service is reachable at. **`createSpindesk` throws at construction if they're missing.** The default is fine for development but not for large objects or production; supply a files-sdk adapter there:
+By default the bytes go to futonic's database-backed adapter, which keeps them in a `spindesk_storage_objects` table it creates on first use. That adapter can't sign its own URLs, so futonic signs against a transfer route it mounts at `/_storage` under your base path — which means you must supply a `signingKey` and the `baseUrl` the service is reachable at (see [Quickstart](#quickstart)). **`createSpindesk` throws at construction if they're missing.** The default is fine for development but not for large objects or production; supply a files-sdk adapter there:
 
 ```ts
 import { s3 } from "files-sdk/s3";
@@ -128,17 +128,17 @@ import { s3 } from "files-sdk/s3";
 const service = createSpindesk({
   database: { connection: db, provider: "sqlite" },
   config: { auth /* … */ },
+  baseUrl: "https://app.example.com/api/servicedesk",
   storage: {
     // Any files-sdk adapter; omit for the database-backed default.
     provider: s3({ bucket: "my-uploads", region: "us-east-1" }),
     // Required only for adapters that can't sign their own URLs.
     signingKey: process.env.STORAGE_SIGNING_KEY,
-    baseUrl: "https://app.example.com/api/servicedesk",
   },
 });
 ```
 
-An adapter that signs its own URLs (S3 and friends) needs neither option, and futonic mounts no transfer route for it. files-sdk ships adapters for 40-plus backends behind its own subpaths (`files-sdk/s3`, `files-sdk/gcs`, `files-sdk/azure`, `files-sdk/memory`, …), each with its own optional peer dependencies; install `files-sdk` to reach them. The adapter type is re-exported as `FutonicStorageAdapter`.
+`storage.baseUrl` is still accepted, but it must equal the top-level `baseUrl` when both are set. An adapter that signs its own URLs (S3 and friends) needs neither option, and futonic mounts no transfer route for it. files-sdk ships adapters for 40-plus backends behind its own subpaths (`files-sdk/s3`, `files-sdk/gcs`, `files-sdk/azure`, `files-sdk/memory`, …), each with its own optional peer dependencies; install `files-sdk` to reach them. The adapter type is re-exported as `FutonicStorageAdapter`.
 
 #### Uploading an attachment
 
@@ -181,12 +181,15 @@ const service = createSpindesk({
     availableTags: ["billing", "bug", "question"],
     maxAttachmentBytes: 5 * 1024 * 1024,
   },
+  // Public URL of the mount. Its path is stripped before routing.
+  baseUrl: "https://app.example.com/api/servicedesk",
 });
 
-// Pass the mount path as `basePath`; it's stripped before routing.
-const handler = service.createHandler({ basePath: "/api/servicedesk" });
+const handler = service.createHandler();
 const route = (request: Request) => handler.handle(request);
 ```
+
+`baseUrl` must be an absolute `http(s)` URL; `createSpindesk` throws otherwise. Instead of `baseUrl`, you can pass only the mount path to the handler: `service.createHandler({ basePath: "/api/servicedesk" })`. If you pass both, `basePath` must equal the path of `baseUrl`. `createHandler` throws if it gets neither. Two routes with the same method and path also make `createHandler` throw.
 
 `createHandler` also exposes an OpenAPI reference at `/reference` by default; pass `{ openApi: false }` to disable it.
 
