@@ -37,7 +37,7 @@
     "@standard-schema/spec": "1.1.0",
     "better-call": "^2.0.5",
     "files-sdk": "^2.2.1",
-    "futonic": "0.4.0",
+    "futonic": "0.4.1",
     "kysely": "^0.29.3",
     "liqe": "^3.8.7",
     "zod": "^4.4.3"
