@@ -42,7 +42,7 @@
         "@standard-schema/spec": "1.1.0",
         "better-call": "^2.0.5",
         "files-sdk": "^2.2.1",
-        "futonic": "0.4.0",
+        "futonic": "0.4.1",
         "kysely": "^0.29.3",
         "liqe": "^3.8.7",
         "zod": "^4.4.3",
@@ -498,7 +498,7 @@
 
     "function-bind": ["function-bind@1.1.2", "", {}, "sha512-7XHNxH7qX9xG5mIwxkhumTox/MIRNcOgDrxWsMt2pAr23WHp6MrRlN7FBSFpCpr+oVO0F744iUgR82nJMfG2SA=="],
 
-    "futonic": ["futonic@0.4.0", "", { "dependencies": { "@better-fetch/fetch": "^1.3.1", "@standard-community/standard-json": "^0.3.5", "@standard-schema/spec": "^1.1.0", "files-sdk": "^2.2.1", "openapi-types": "^12.1.3" }, "peerDependencies": { "@aws-sdk/client-s3": ">=3.0.0", "@aws-sdk/lib-storage": ">=3.0.0", "@aws-sdk/s3-presigned-post": ">=3.0.0", "@aws-sdk/s3-request-presigner": ">=3.0.0", "better-call": ">=2.0.0", "better-sqlite3": ">=9.0.0", "drizzle-orm": "*", "fetch-to-node": ">=2.0.0", "kysely": ">=0.29.0", "mysql2": "*", "oauth4webapi": ">=3.0.0", "oidc-provider": ">=9.0.0", "pg": "*" }, "optionalPeers": ["@aws-sdk/client-s3", "@aws-sdk/lib-storage", "@aws-sdk/s3-presigned-post", "@aws-sdk/s3-request-presigner", "better-sqlite3", "drizzle-orm", "fetch-to-node", "mysql2", "oauth4webapi", "oidc-provider", "pg"] }, "sha512-rwhF9gsmYAL/xw1x4+ibANzmtix4s6+RWOd7771kzBTOvS9qhpTu+vF/8DI8vj3oKTLe1eNhEHPsa9zonjJg5A=="],
+    "futonic": ["futonic@0.4.1", "", { "dependencies": { "@better-fetch/fetch": "^1.3.1", "@standard-community/standard-json": "^0.3.5", "@standard-schema/spec": "^1.1.0", "files-sdk": "^2.2.1", "openapi-types": "^12.1.3" }, "peerDependencies": { "@aws-sdk/client-s3": ">=3.0.0", "@aws-sdk/lib-storage": ">=3.0.0", "@aws-sdk/s3-presigned-post": ">=3.0.0", "@aws-sdk/s3-request-presigner": ">=3.0.0", "better-call": ">=2.0.0", "better-sqlite3": ">=9.0.0", "drizzle-orm": "*", "fetch-to-node": ">=2.0.0", "kysely": ">=0.29.0", "mysql2": "*", "oauth4webapi": ">=3.0.0", "oidc-provider": ">=9.0.0", "pg": "*" }, "optionalPeers": ["@aws-sdk/client-s3", "@aws-sdk/lib-storage", "@aws-sdk/s3-presigned-post", "@aws-sdk/s3-request-presigner", "better-sqlite3", "drizzle-orm", "fetch-to-node", "mysql2", "oauth4webapi", "oidc-provider", "pg"] }, "sha512-cjLTGOfzWkch4fJe+NOh9fqstwIdRw3lbRtzNXUySdXwMmrjDlBpWtAZmQ1JzEWgSuYVXztCR555YKoVyB55CA=="],
 
     "get-caller-file": ["get-caller-file@2.0.5", "", {}, "sha512-DyFP3BM/3YHTQOCUL/w0OZHR0lpKeGrxotcHWcqNEdnltqFwXVfhEBQ94eIo34AfQpo0rGki4cyIiftY06h2Fg=="],
 
